@@ -268,3 +268,13 @@ Verified: the MP4 carries a `mov_text` subtitle track and no `.srt` is left over
     A failed download also writes the engine path, the full command and the engine's own message
     to `vidsink.log` in the data folder, because a Windows-only failure cannot be reproduced on
     a Mac and the next report should carry the reason instead of a guess.
+
+## 2026-12-12 — a larger icon
+
+51. **The icon fills the tile.** The old drawing kept 8.5% of the canvas as a margin and 17% of
+    the plate around the feather, so VidSink looked smaller than VLC and Brave in the Dock and the
+    Start menu. The plate now keeps 5% and the feather 7.5%, and the body is wider (0.17–0.83
+    instead of 0.20–0.80), so the dark shape covers about half the tile instead of a third. The
+    in-app mark takes the same numbers, so the sidebar and the Dock icon stay one drawing. The
+    Mac icon set, the Windows and Linux window, tray and installer icons all come from
+    `scripts/make-icon.swift`, so one run updates every package.

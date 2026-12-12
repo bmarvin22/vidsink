@@ -20,6 +20,9 @@ and nothing in your queue is lost.
   from: the engine keeps the file in the app's temp folder, and the app moves it to your folder,
   playlist folder included. A failed download writes its command and the engine's message to
   `vidsink.log` in the app's data folder.
+- The app icon is larger. The plate fills more of the tile and the feather fills the plate, so
+  VidSink reads as big as VLC or Brave in the Dock, the Start menu and the app grid. All three
+  packages carry the same drawing.
 
 
 ## 1.2.0 — 2026-12-11 · A newer engine without a new app

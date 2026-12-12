@@ -23,12 +23,13 @@ func feather(in rect: NSRect, detail: Bool) -> NSBezierPath {
 
     let path = NSBezierPath()
 
-    // Body: a leaf with a round head and a point at the bottom.
-    path.move(to: point(0.5, 0.97))
-    path.curve(to: point(0.80, 0.46), controlPoint1: point(0.59, 0.88), controlPoint2: point(0.80, 0.70))
-    path.curve(to: point(0.50, 0.04), controlPoint1: point(0.80, 0.22), controlPoint2: point(0.66, 0.04))
-    path.curve(to: point(0.20, 0.46), controlPoint1: point(0.34, 0.04), controlPoint2: point(0.20, 0.22))
-    path.curve(to: point(0.50, 0.97), controlPoint1: point(0.20, 0.70), controlPoint2: point(0.41, 0.88))
+    // Body: a leaf with a round head and a point at the bottom. Wide on purpose, so the mark
+    // fills the plate the way the VLC cone and the Brave lion do.
+    path.move(to: point(0.5, 0.98))
+    path.curve(to: point(0.83, 0.47), controlPoint1: point(0.60, 0.89), controlPoint2: point(0.83, 0.71))
+    path.curve(to: point(0.50, 0.02), controlPoint1: point(0.83, 0.22), controlPoint2: point(0.67, 0.02))
+    path.curve(to: point(0.17, 0.47), controlPoint1: point(0.33, 0.02), controlPoint2: point(0.17, 0.22))
+    path.curve(to: point(0.50, 0.98), controlPoint1: point(0.17, 0.71), controlPoint2: point(0.40, 0.89))
     path.close()
 
     // The spine: one slit, clear of both ends, so the body keeps its outline.
@@ -43,8 +44,8 @@ func feather(in rect: NSRect, detail: Bool) -> NSBezierPath {
             let y = 0.34 + 0.15 * CGFloat(step)
             for side in [CGFloat(1), CGFloat(-1)] {
                 let barb = NSBezierPath()
-                barb.move(to: point(0.5 + side * 0.085, y))
-                barb.line(to: point(0.5 + side * 0.19, y - 0.075))
+                barb.move(to: point(0.5 + side * 0.09, y))
+                barb.line(to: point(0.5 + side * 0.21, y - 0.075))
                 let stroked = barb.cgPath.copy(strokingWithWidth: 0.026 * w,
                                                lineCap: .round, lineJoin: .round, miterLimit: 10)
                 path.append(NSBezierPath(cgPath: stroked))
@@ -67,7 +68,8 @@ func icon(size: Int) -> NSBitmapImageRep {
     NSGraphicsContext.current?.imageInterpolation = .high
 
     let side = CGFloat(size)
-    let inset = side * 0.085
+    // A thin margin only: the plate fills the tile, so the icon reads as large as VLC's.
+    let inset = side * 0.05
     let body = NSRect(x: inset, y: inset, width: side - inset * 2, height: side - inset * 2)
     let radius = body.width * 0.235
 
@@ -90,8 +92,8 @@ func icon(size: Int) -> NSBitmapImageRep {
     edge.lineWidth = max(1, side * 0.004)
     edge.stroke()
 
-    // Small sizes need a bigger glyph, or the point of the feather turns to mush.
-    let glyphInset = body.width * (side <= 32 ? 0.10 : 0.17)
+    // The glyph fills the plate. Small sizes get a touch more room, so the point stays sharp.
+    let glyphInset = body.width * (side <= 32 ? 0.06 : 0.075)
     let glyphRect = body.insetBy(dx: glyphInset, dy: glyphInset)
     let glyph = feather(in: glyphRect, detail: side >= 44)
     glyph.windingRule = .evenOdd

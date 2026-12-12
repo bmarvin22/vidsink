@@ -43,12 +43,13 @@ struct FeatherShape: Shape {
 
         var path = Path()
 
-        // Body: a leaf with a round head and a point at the bottom.
-        path.move(to: point(0.5, 0.97))
-        path.addCurve(to: point(0.80, 0.46), control1: point(0.59, 0.88), control2: point(0.80, 0.70))
-        path.addCurve(to: point(0.50, 0.04), control1: point(0.80, 0.22), control2: point(0.66, 0.04))
-        path.addCurve(to: point(0.20, 0.46), control1: point(0.34, 0.04), control2: point(0.20, 0.22))
-        path.addCurve(to: point(0.50, 0.97), control1: point(0.20, 0.70), control2: point(0.41, 0.88))
+        // Body: a leaf with a round head and a point at the bottom. The same wide body as the
+        // app icon, so the sidebar mark and the Dock icon are one drawing.
+        path.move(to: point(0.5, 0.98))
+        path.addCurve(to: point(0.83, 0.47), control1: point(0.60, 0.89), control2: point(0.83, 0.71))
+        path.addCurve(to: point(0.50, 0.02), control1: point(0.83, 0.22), control2: point(0.67, 0.02))
+        path.addCurve(to: point(0.17, 0.47), control1: point(0.33, 0.02), control2: point(0.17, 0.22))
+        path.addCurve(to: point(0.50, 0.98), control1: point(0.17, 0.71), control2: point(0.40, 0.89))
         path.closeSubpath()
 
         // The spine: one slit, clear of both ends, so the body keeps its outline.
@@ -65,8 +66,8 @@ struct FeatherShape: Shape {
                 let y = rect.minY + (0.34 + 0.15 * CGFloat(step)) * h
                 for side in [CGFloat(1), CGFloat(-1)] {
                     var barb = Path()
-                    barb.move(to: CGPoint(x: cx + side * 0.085 * w, y: y))
-                    barb.addLine(to: CGPoint(x: cx + side * 0.19 * w, y: y - 0.075 * h))
+                    barb.move(to: CGPoint(x: cx + side * 0.09 * w, y: y))
+                    barb.addLine(to: CGPoint(x: cx + side * 0.21 * w, y: y - 0.075 * h))
                     path.addPath(barb.strokedPath(StrokeStyle(lineWidth: 0.026 * w, lineCap: .round)))
                 }
             }
