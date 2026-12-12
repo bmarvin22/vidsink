@@ -1,0 +1,69 @@
+:root {
+  --card: #1b1b1d;
+  --text: #ededed;
+  --text-3: #85858b;
+  --hairline: rgba(255, 255, 255, 0.12);
+  --accent: #5b93ff;
+  --ok: #4cc38a;
+  --bad: #e5484d;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --card: #ffffff;
+    --text: #171717;
+    --text-3: #737373;
+    --hairline: rgba(0, 0, 0, 0.12);
+    --accent: #2563eb;
+    --ok: #16a34a;
+    --bad: #dc2626;
+    color-scheme: light;
+  }
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font: 13px/1.4 -apple-system, "Segoe UI", "Cantarell", system-ui, sans-serif;
+  color: var(--text);
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.card {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  margin: 0;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.card.hot { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 12px 30px rgba(0, 0, 0, 0.4); }
+.card.ok { border-color: var(--ok); }
+.card.bad { border-color: var(--bad); }
+
+.plate {
+  width: 32px; height: 32px; border-radius: 8px; flex: none;
+  display: grid; place-items: center;
+  background: #f3efe6; color: #17181b;
+}
+.card.hot .plate { background: var(--accent); color: #fff; }
+
+.text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.title { font-size: 12.5px; font-weight: 500; }
+.hint { font-size: 11px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.close {
+  -webkit-app-region: no-drag;
+  width: 22px; height: 22px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--text-3); font-size: 16px; line-height: 1;
+}
+.close:hover { background: rgba(127, 127, 127, 0.18); color: var(--text); }

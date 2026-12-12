@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VidSink — Wireframe</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1000px; }
+  body {
+    display: grid; place-items: center;
+    background: #f4f3ef;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    color: #1b1b1b;
+  }
+  .frame {
+    width: 1440px; height: 900px;
+    background: #fff;
+    border: 2px solid #1b1b1b;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .topbar {
+    height: 48px; border-bottom: 2px solid #1b1b1b;
+    display: flex; align-items: center; gap: 20px; padding: 0 18px;
+  }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 12px; height: 12px; border: 1.5px solid #1b1b1b; border-radius: 50%; }
+  .bar-title { font-size: 12px; letter-spacing: 1px; }
+  .urlbar {
+    flex: 1; height: 26px; border: 1.5px dashed #999;
+    display: flex; align-items: center; padding: 0 10px;
+    font-size: 11px; color: #555;
+  }
+  .body { flex: 1; display: flex; }
+  .side {
+    width: 220px; border-right: 2px solid #1b1b1b;
+    padding: 16px 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .side .item { height: 30px; border: 1.5px solid #bbb; display: flex; align-items: center; padding: 0 10px; font-size: 11px; color: #333; }
+  .side .item.on { border-color: #1b1b1b; border-width: 2px; font-weight: 700; }
+  .side .lbl { font-size: 9px; letter-spacing: 1.5px; color: #888; margin-top: 10px; }
+  .side .thumb-row { display: flex; align-items: center; gap: 8px; }
+  .side .sq { width: 26px; height: 18px; border: 1.5px solid #bbb; }
+  .side .line { flex: 1; height: 8px; background: #eee; }
+
+  .center { flex: 1; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+  .h { font-size: 10px; letter-spacing: 1.5px; color: #777; text-transform: uppercase; }
+  .zone { border: 2px dashed #999; height: 78px; display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+  .zone .ico { width: 34px; height: 34px; border: 1.5px solid #999; display: grid; place-items: center; font-size: 14px; }
+  .zone .lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .zone .l1 { height: 9px; width: 70%; background: #ddd; }
+  .zone .l2 { height: 7px; width: 45%; background: #eee; }
+
+  .preview { border: 2px solid #1b1b1b; display: flex; padding: 12px; gap: 14px; }
+  .thumb { width: 190px; height: 107px; border: 2px solid #1b1b1b; display: grid; place-items: center; font-size: 22px; background: #f7f7f7; }
+  .meta { flex: 1; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+  .t1 { height: 12px; width: 70%; background: #ddd; }
+  .t2 { height: 8px; width: 45%; background: #eee; }
+  .t3 { height: 8px; width: 30%; background: #eee; }
+
+  .pills { display: flex; gap: 10px; }
+  .pill { border: 1.5px solid #999; padding: 7px 16px; font-size: 10px; }
+  .pill.on { border: 2px solid #1b1b1b; background: #ededed; font-weight: 700; }
+  .pill.off { border-style: dashed; color: #aaa; }
+
+  .opts { display: flex; gap: 24px; font-size: 10px; color: #444; }
+  .opts span::before { content: "□ "; }
+  .opts span.ck::before { content: "■ "; }
+
+  .cta { margin-top: auto; display: flex; align-items: center; gap: 16px; }
+  .btn { background: #1b1b1b; color: #fff; padding: 12px 34px; font-size: 12px; letter-spacing: 1px; }
+  .note { font-size: 10px; color: #888; }
+
+  .right {
+    width: 250px; border-left: 2px solid #1b1b1b; padding: 18px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .rrow { display: flex; justify-content: space-between; font-size: 10px; color: #444; }
+  .rrow b { font-weight: 700; }
+  .rule { height: 1px; background: #ddd; }
+
+  .ann { position: absolute; font-size: 10.5px; color: #c0392b; }
+  .ann::before { content: "↖ "; }
+  .a1 { left: 12px; top: 300px; }
+  .a2 { left: 300px; top: 118px; }
+  .a3 { left: 300px; top: 470px; }
+  .a4 { left: 470px; top: 690px; }
+  .title-tag { position: absolute; right: 18px; bottom: 14px; font-size: 10px; color: #999; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="topbar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="bar-title">VIDSINK — MAIN WINDOW (WIREFRAME v1)</div>
+      <div class="urlbar">⌘V  paste link / drag &amp; drop</div>
+    </div>
+    <div class="body">
+      <div class="side">
+        <div class="item on">↓  Downloads</div>
+        <div class="item">≡  Queue (3)</div>
+        <div class="item">▦  Library</div>
+        <div class="item">⚙  Settings</div>
+        <div class="lbl">RECENT</div>
+        <div class="thumb-row"><div class="sq"></div><div class="line"></div></div>
+        <div class="thumb-row"><div class="sq"></div><div class="line"></div></div>
+        <div class="thumb-row"><div class="sq"></div><div class="line"></div></div>
+      </div>
+
+      <div class="center">
+        <div class="h">1 · Input</div>
+        <div class="zone">
+          <div class="ico">🔗</div>
+          <div class="lines"><div class="l1"></div><div class="l2"></div></div>
+        </div>
+
+        <div class="h">2 · Preview &amp; metadata</div>
+        <div class="preview">
+          <div class="thumb">▶</div>
+          <div class="meta"><div class="t1"></div><div class="t2"></div><div class="t3"></div></div>
+        </div>
+
+        <div class="h">3 · Quality / format</div>
+        <div class="pills">
+          <div class="pill on">4K</div>
+          <div class="pill">1080p</div>
+          <div class="pill">720p</div>
+          <div class="pill">MP3</div>
+          <div class="pill off">480p</div>
+        </div>
+
+        <div class="opts"><span class="ck">Subtitles</span><span>Playlist</span><span>Chapters</span><span>Trim</span></div>
+
+        <div class="cta">
+          <div class="btn">DOWNLOAD</div>
+          <div class="note">→ ~/Movies/VidSink · 1.2 GB</div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="h">Inspector</div>
+        <div class="rrow"><span>Format</span><b>MP4</b></div>
+        <div class="rrow"><span>Codec</span><b>H.264</b></div>
+        <div class="rrow"><span>Res</span><b>3840×2160</b></div>
+        <div class="rrow"><span>FPS</span><b>60</b></div>
+        <div class="rrow"><span>Audio</span><b>AAC 128k</b></div>
+        <div class="rrow"><span>Size</span><b>1.2 GB</b></div>
+        <div class="rule"></div>
+        <div class="rrow"><span>Folder</span><b>Movies</b></div>
+        <div class="rule"></div>
+        <div class="item" style="border:1.5px solid #bbb;text-align:center;padding:8px;font-size:10px">Open folder</div>
+        <div class="item" style="border:1.5px solid #bbb;text-align:center;padding:8px;font-size:10px">Advanced…</div>
+      </div>
+    </div>
+
+    <div class="ann a1">Sidebar: 4 sections + recents</div>
+    <div class="ann a2">Paste / drop zone</div>
+    <div class="ann a3">Format chips driven by probe</div>
+    <div class="ann a4">Primary action</div>
+    <div class="title-tag">VIDSINK · WIREFRAME 01 · 1440×900</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+VidSink.xcodeproj/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Engine binaries fetched by scripts/fetch-engine.sh (they travel in the packages)
+VidSink/Resources/bin/
+windows/resources/bin/
+linux/resources/bin/
+
+# Windows and Linux builds
+node_modules/
+windows/dist/
+linux/dist/
+windows/node_modules/
+linux/node_modules/
+
+# Release packages written by scripts/build-releases.sh
+releases/
+
+# Local secrets and releases
+*.dmg
+*.xcarchive
+.env
+.env.*
+vidsink-story/
+unslop/

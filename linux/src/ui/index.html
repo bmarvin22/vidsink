@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>VidSink</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="brand-name">VidSink</span>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot">
+        <div class="engine" id="engine"></div>
+      </div>
+    </aside>
+    <main class="content">
+      <header class="topbar">
+        <h1 class="screen-title" id="screen-title">Downloads</h1>
+        <div class="topbar-actions" id="topbar-actions"></div>
+      </header>
+      <section class="screen" id="screen"></section>
+    </main>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+  <div class="dropveil" id="dropveil" hidden>
+    <div class="dropveil-card">
+      <span class="dropveil-title">Drop the link to download</span>
+      <span class="dropveil-hint">A video, a track or a playlist</span>
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

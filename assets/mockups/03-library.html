@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<title>VidSink — Library</title>
+</head>
+<body>
+<div class="window">
+  <div class="titlebar">
+    <div class="lights"><span class="light red"></span><span class="light yellow"></span><span class="light green"></span></div>
+    <div class="titlebar-title">VidSink</div>
+  </div>
+  <div class="window-body">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">D</div><div class="brand-name">VidSink</div></div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        Downloads
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Queue
+      </div>
+      <div class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m10 9 5 3-5 3z"/></svg>
+        Library
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-2.9-1.2l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3.05V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.05a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+        Settings
+      </div>
+      <div class="sidebar-label">Playlists</div>
+      <div class="recent"><div class="recent-thumb" style="background:linear-gradient(135deg,#0f2027,#2c5364)"></div><span>Learning</span></div>
+      <div class="recent"><div class="recent-thumb" style="background:linear-gradient(135deg,#42275a,#734b6d)"></div><span>Music</span></div>
+      <div class="sidebar-footer">18 items · 6.4 GB</div>
+    </aside>
+
+    <div class="main">
+      <div class="toolbar">
+        <div class="searchpill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          Search library
+        </div>
+        <div class="toolbar-actions">
+          <span style="font-size:12.5px">Sort: Newest ▾</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </div>
+      </div>
+
+      <div class="content" style="flex-direction:column; gap:20px;">
+        <div class="filterbar">
+          <div class="segmented">
+            <div class="seg active">All</div>
+            <div class="seg">Videos</div>
+            <div class="seg">Audio</div>
+            <div class="seg">★ Favorites</div>
+          </div>
+          <div style="margin-left:auto; font-size:11.5px; color:var(--text-3)">18 items · 6.4 GB</div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#0f2027,#2c5364 55%,#4e4376)">
+              <div class="duration-badge">12:34</div>
+            </div>
+            <div class="card-title">How Neural Networks Learn</div>
+            <div class="card-meta"><span>1.2 GB · 4K</span><span>2h</span></div>
+          </div>
+          <div class="card">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#42275a,#734b6d)">
+              <div class="duration-badge">3:00:12</div>
+            </div>
+            <div class="card-title">Lo-fi Beats to Code To</div>
+            <div class="card-meta"><span>412 MB · MP3</span><span>Yesterday</span></div>
+          </div>
+          <div class="card">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#134e5e,#71b280)">
+              <div class="duration-badge">11:58</div>
+            </div>
+            <div class="card-title">The Universe Explained in 12 Minutes</div>
+            <div class="card-meta"><span>284 MB · 1080p</span><span>Yesterday</span></div>
+          </div>
+          <div class="card">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#2b1055,#7597de)">
+              <div class="duration-badge">48:20</div>
+            </div>
+            <div class="card-title">Ambient Study Music — Rain &amp; Piano</div>
+            <div class="card-meta"><span>96 MB · MP3</span><span>2 days</span></div>
+          </div>
+          <div class="card">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#1f4037,#99f2c8)">
+              <div class="duration-badge">06:42</div>
+            </div>
+            <div class="card-title">Building a Compiler from Scratch</div>
+            <div class="card-meta"><span>612 MB · 1440p</span><span>3 days</span></div>
+          </div>
+          <div class="card">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#41295a,#2f0743)">
+              <div class="duration-badge">02:11:09</div>
+            </div>
+            <div class="card-title">Live Coding — Building VidSink</div>
+            <div class="card-meta"><span>2.4 GB · 4K</span><span>4 days</span></div>
+          </div>
+          <div class="card">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#614385,#516395)">
+              <div class="duration-badge">18:07</div>
+            </div>
+            <div class="card-title">The Physics of Black Holes</div>
+            <div class="card-meta"><span>820 MB · 4K</span><span>1 week</span></div>
+          </div>
+          <div class="card">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#232526,#414345)">
+              <div class="duration-badge">09:15</div>
+            </div>
+            <div class="card-title">SwiftUI Performance Deep Dive</div>
+            <div class="card-meta"><span>340 MB · 1080p</span><span>1 week</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
