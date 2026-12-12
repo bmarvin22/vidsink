@@ -274,7 +274,10 @@ Verified: the MP4 carries a `mov_text` subtitle track and no `.srt` is left over
 51. **The icon fills the tile.** The old drawing kept 8.5% of the canvas as a margin and 17% of
     the plate around the feather, so VidSink looked smaller than VLC and Brave in the Dock and the
     Start menu. The plate now keeps 5% and the feather 7.5%, and the body is wider (0.17–0.83
-    instead of 0.20–0.80), so the dark shape covers about half the tile instead of a third. The
-    in-app mark takes the same numbers, so the sidebar and the Dock icon stay one drawing. The
-    Mac icon set, the Windows and Linux window, tray and installer icons all come from
-    `scripts/make-icon.swift`, so one run updates every package.
+    instead of 0.20–0.80), so the dark shape is about half the tile wide instead of a third. The
+    in-app mark uses the icon's padding too, so the sidebar and the Dock show one drawing. The
+    ports get a drawing for every size from 16 to 1024 px, 24 and 48 included, packed into a
+    Windows `.ico` and a Linux hicolor set, because one 1024 px image scaled down loses the
+    feather's point. The shadow is left out below 128 px, where the canvas edge would cut it.
+    `scripts/make-icon.swift` stays the only drawing, and `make-port-icons.sh` writes every port
+    file from it.

@@ -19,9 +19,10 @@ struct VidSinkMark: View {
                             .strokeBorder(Theme.markInk.opacity(0.10), lineWidth: max(0.5, size * 0.012))
                     )
             }
+            // The same margin as the app icon, so the sidebar mark and the Dock icon look alike.
             FeatherShape(detail: detail)
                 .fill(Theme.markInk, style: FillStyle(eoFill: true))
-                .padding(size * (size < 40 ? 0.13 : 0.17))
+                .padding(size * (size < 40 ? 0.06 : 0.075))
         }
         .frame(width: size, height: size)
         .accessibilityLabel("VidSink")

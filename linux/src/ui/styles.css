@@ -81,16 +81,8 @@ body[data-platform="darwin"] .sidebar { padding-top: 44px; }
 .brand { display: flex; align-items: center; gap: var(--g8); padding: 0 var(--g8); height: 24px; }
 .brand-name { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
 .mark {
-  width: 18px; height: 18px; border-radius: 5px; background: #f3efe6; position: relative; flex: none;
-}
-.mark::after {
-  content: ""; position: absolute; left: 8px; top: 4px; width: 2px; height: 6px;
-  background: #17181b; border-radius: 1px;
-}
-.mark::before {
-  content: ""; position: absolute; left: 6px; top: 8px; width: 0; height: 0;
-  border-left: 3px solid transparent; border-right: 3px solid transparent;
-  border-top: 4px solid #17181b;
+  width: 18px; height: 18px; flex: none;
+  background: url("../assets/icon.png") center / contain no-repeat;
 }
 
 .nav { display: flex; flex-direction: column; gap: var(--g2); -webkit-app-region: no-drag; }

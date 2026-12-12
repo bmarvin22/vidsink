@@ -39,6 +39,7 @@
         "AppImage",
         "deb"
       ],
+      "icon": "installer/icons",
       "category": "AudioVideo",
       "maintainer": "VidSink",
       "desktop": {

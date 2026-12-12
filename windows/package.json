@@ -39,6 +39,7 @@
         "nsis",
         "portable"
       ],
+      "icon": "installer/icon.ico",
       "artifactName": "VidSink-${version}-win-${arch}.${ext}"
     },
     "nsis": {

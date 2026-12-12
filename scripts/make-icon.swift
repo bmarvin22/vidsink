@@ -8,6 +8,8 @@ import AppKit
 let outputDirectory = CommandLine.arguments.count > 1
     ? CommandLine.arguments[1]
     : "VidSink/Resources/Assets.xcassets/AppIcon.appiconset"
+// The ports also want 24 and 48 px, which the Mac icon set does not name.
+let includePortSizes = CommandLine.arguments.count > 2 && CommandLine.arguments[2] == "ports"
 
 let paper = NSColor(srgbRed: 0xF3 / 255, green: 0xEF / 255, blue: 0xE6 / 255, alpha: 1)
 let ink = NSColor(srgbRed: 0x17 / 255, green: 0x18 / 255, blue: 0x1B / 255, alpha: 1)
@@ -73,8 +75,9 @@ func icon(size: Int) -> NSBitmapImageRep {
     let body = NSRect(x: inset, y: inset, width: side - inset * 2, height: side - inset * 2)
     let radius = body.width * 0.235
 
-    // A soft drop shadow keeps the plate off the wallpaper without a glow.
-    if let context = NSGraphicsContext.current {
+    // A soft drop shadow keeps the plate off the wallpaper without a glow. Below 128 px there
+    // is no room for it, and a shadow cut by the canvas edge looks like a dirty edge.
+    if side >= 128, let context = NSGraphicsContext.current {
         context.saveGraphicsState()
         let shadow = NSShadow()
         shadow.shadowColor = NSColor.black.withAlphaComponent(0.20)
@@ -106,7 +109,7 @@ func icon(size: Int) -> NSBitmapImageRep {
 
 try? FileManager.default.createDirectory(atPath: outputDirectory, withIntermediateDirectories: true)
 
-let variants: [(Int, String)] = [
+var variants: [(Int, String)] = [
     (16, "icon_16x16.png"),
     (32, "icon_16x16@2x.png"),
     (32, "icon_32x32.png"),
@@ -118,6 +121,9 @@ let variants: [(Int, String)] = [
     (512, "icon_512x512.png"),
     (1024, "icon_512x512@2x.png")
 ]
+if includePortSizes {
+    variants += [(24, "icon_24x24.png"), (48, "icon_48x48.png")]
+}
 
 for (size, name) in variants {
     let rep = icon(size: size)
