@@ -1,8 +1,10 @@
 # VidSink — UI Spec & Wireframes
 
-Native macOS video downloader. SwiftUI, macOS 27+, light + dark, SF Pro, SF Symbols.
-Engine: bundled `yt-dlp` + `ffmpeg`. Window style: translucent sidebar, `.inspector` panel,
-`.searchable` toolbar, unified title bar.
+The screens of the macOS app: a native video downloader. SwiftUI, macOS 27+, light + dark,
+SF Pro, SF Symbols. Engine: bundled `yt-dlp` + `ffmpeg`. Window style: translucent sidebar,
+`.inspector` panel, `.searchable` toolbar, unified title bar.
+
+The Windows and Linux apps keep these screens where they have them.
 
 Visual references: `assets/01-main-window.png`, `02-download-queue.png`,
 `03-library-grid.png`, `04-settings.png`, `05-wireframe.png`.

@@ -45,7 +45,6 @@
       "desktop": {
         "entry": {
           "Name": "VidSink",
-          "Comment": "Save video and audio from the web",
           "Categories": "AudioVideo;Network;"
         }
       }

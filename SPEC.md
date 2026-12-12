@@ -25,6 +25,9 @@
 
 ### 1.1 What VidSink is
 
+This document describes the macOS app. The Windows and Linux apps in `windows/` and `linux/`
+are the same product on the same engines.
+
 A native macOS video/audio downloader with feature parity to Downie 4 (Charlie Monroe Software) in spirit and scope, built on **yt-dlp + ffmpeg** instead of proprietary extractors. Paste a link, pick a quality, done — plus the deep features: playlists, subtitles, audio extraction, postprocessing, live-stream recording, a built-in extraction browser, cookie/login support, automation, history, iCloud sync, and an MCP server for AI agents.
 
 ### 1.2 Goals

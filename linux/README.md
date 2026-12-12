@@ -1,7 +1,7 @@
 # VidSink for Linux
 
-The Linux build of VidSink: paste a link, pick a quality, done. Same features and the same
-interface as the Mac app, written as a plain web front end inside Electron.
+VidSink for Linux: paste a link, pick a quality, done. It shares the logo, the engine and the
+main screens with the Mac app, and it is a plain web front end inside Electron.
 
 ## Run it
 

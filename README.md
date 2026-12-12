@@ -5,8 +5,9 @@ keep the file in the folder you choose.
 
 VidSink runs on the `yt-dlp` and `ffmpeg` engines, so it works with about 1,800 sites and saves
 the formats they offer. One product, three apps: a native SwiftUI app for macOS in `VidSink/`,
-and one Electron app for Windows and Linux in `windows/` and `linux/`. The words, the logo and
-the settings are the same on every system.
+and one Electron app for Windows and Linux in `windows/` and `linux/`. They share the logo, the
+engine and the main screens; the Mac app adds features of its own, such as the built-in browser
+and the menu bar item.
 
 ## Status
 
@@ -37,7 +38,8 @@ Two more folders hold the same app for the other systems:
 - `linux/` — the Linux build, kept equal by `scripts/sync-port.sh`.
 
 Both use Electron with a plain HTML, CSS and ES module front end, and the same `yt-dlp` +
-`ffmpeg` engine. The interface, the words and the tokens are the same as the Mac app.
+`ffmpeg` engine. They use the Mac app's words and colours, and the screens the two systems
+share.
 
 ```powershell
 cd windows
@@ -56,7 +58,7 @@ Needs `yt-dlp` and `ffmpeg` on the PATH, or their paths in Settings › Engine. 
 AppImage and a deb. Build each on its own system. See `windows/README.md` and
 `linux/README.md` for details, data folders and the limits.
 
-## Build and run
+## Build and run (macOS)
 
 ```sh
 brew install xcodegen yt-dlp ffmpeg
@@ -72,7 +74,7 @@ The engine is taken from, in order: the path in Settings, the app bundle
 (`VidSink/Resources/bin`), the app support folder, Homebrew. `scripts/fetch-binaries.sh` fills
 `VidSink/Resources/bin` for a self-contained build.
 
-## What works
+## What works (macOS)
 
 - Paste, drag or drop a link (or a `.txt` of links); clipboard suggestion on activation.
 - Probe with yt-dlp, real thumbnails, per-height quality pills, audio-only with format and bitrate.
@@ -91,7 +93,7 @@ The engine is taken from, in order: the path in Settings, the app bundle
 - Menu bar only mode (no Dock icon) and a working login item through `SMAppService`.
 - Built-in extraction browser that sniffs media on a page and sends it to the queue.
 
-## Not done yet
+## Not done yet (macOS)
 
 - Localization: strings are English and inline, not yet in a `Localizable.xcstrings` catalog (F-97).
 - Notarized DMG: needs a Developer ID; `scripts/release.sh` holds the steps.
@@ -102,7 +104,7 @@ The engine is taken from, in order: the path in Settings, the app bundle
 ## Limits
 
 - No DRM content. Netflix, Disney+, Spotify and Audible cannot and will not work.
-- App Store distribution is impossible for this class of app; ship a signed DMG.
+- App Store distribution (macOS) is impossible for this class of app; ship a signed DMG.
 - Site support equals yt-dlp's extractor list. The app checks GitHub on every start and installs
   a newer yt-dlp by itself; no new package is needed. Settings › Advanced › Engine also has a
   manual Update engine button.
