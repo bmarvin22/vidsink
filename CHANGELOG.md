@@ -23,6 +23,9 @@ and nothing in your queue is lost.
 - The app icon is larger. The plate keeps a thin margin and the feather fills it, so VidSink
   reads as big as VLC or Brave in the Dock, the Start menu and the app grid. Windows and Linux
   get one drawing for each size from 16 to 1024 px, and their sidebar shows the same mark.
+- The description no longer says the app is for the Mac only. The README, the help, the Windows
+  installer and the Linux package now call VidSink a video and audio downloader for macOS,
+  Windows and Linux.
 
 
 ## 1.2.0 — 2026-12-11 · A newer engine without a new app

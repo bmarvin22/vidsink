@@ -1,13 +1,18 @@
 # VidSink
 
-A native macOS video and audio downloader. SwiftUI front end, `yt-dlp` + `ffmpeg` engine.
-Paste a link, pick a quality, done.
+A video and audio downloader for macOS, Windows and Linux. Paste a link, pick a quality, and
+keep the file in the folder you choose.
+
+VidSink runs on the `yt-dlp` and `ffmpeg` engines, so it works with about 1,800 sites and saves
+the formats they offer. One product, three apps: a native SwiftUI app for macOS in `VidSink/`,
+and one Electron app for Windows and Linux in `windows/` and `linux/`. The words, the logo and
+the settings are the same on every system.
 
 ## Status
 
-Working build. A 4K download from a real link produces a 3840 × 2160 MP4 with AAC audio that
-opens in QuickTime; the queue shows live speed, size and ETA; the library and history fill in;
-the settings write straight through.
+The Mac app is the reference build and the one checked end to end. A 4K download from a real link
+produces a 3840 × 2160 MP4 with AAC audio that opens in QuickTime; the queue shows live speed,
+size and ETA; the library and history fill in; the settings write straight through.
 
 A Release build sits at `build/VidSink.app` (169 MB, ad-hoc signed, engine included).
 

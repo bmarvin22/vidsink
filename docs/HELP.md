@@ -1,6 +1,6 @@
 # VidSink help
 
-VidSink saves video and audio from web pages to a folder on your Mac. It uses
+VidSink saves video and audio from web pages to a folder on your computer. It uses
 `yt-dlp` and `ffmpeg`, so it works with about 1,800 sites and every format the site offers.
 
 ## Save a video
